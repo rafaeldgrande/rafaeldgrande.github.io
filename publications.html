@@ -38,6 +38,10 @@
       box-sizing: border-box;
     }
 
+    html {
+      overflow-anchor: none;
+    }
+
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
@@ -577,9 +581,25 @@
       this.textContent = isDark ? 'Dark Mode On' : 'Dark Mode Off';
     });
 
-    window.addEventListener('scroll', function() {
-      document.querySelector('header').classList.toggle('scrolled', window.scrollY > 60);
-    });
+    (function() {
+      const header = document.querySelector('header');
+      let ticking = false;
+      function updateHeader() {
+        const isScrolled = header.classList.contains('scrolled');
+        if (!isScrolled && window.scrollY > 80) {
+          header.classList.add('scrolled');
+        } else if (isScrolled && window.scrollY < 40) {
+          header.classList.remove('scrolled');
+        }
+        ticking = false;
+      }
+      window.addEventListener('scroll', function() {
+        if (!ticking) {
+          window.requestAnimationFrame(updateHeader);
+          ticking = true;
+        }
+      }, { passive: true });
+    })();
 
     const hamburger = document.getElementById('hamburger');
     const mobileMenu = document.getElementById('mobileMenu');
