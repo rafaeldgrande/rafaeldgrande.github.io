@@ -371,6 +371,21 @@
         display: flex;
       }
     }
+
+    .home-news {
+      list-style-type: none;
+      padding-left: 0;
+      margin-bottom: 0.5em;
+    }
+
+    .news-date {
+      display: block;
+      font-size: 0.85em;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
   </style>
   <script>if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');</script>
 </head>
@@ -438,6 +453,29 @@
      <a href="https://www.researchgate.net/profile/Rafael-Rodrigues-Del-Grande" target="_blank">ResearchGate</a>
     </p>
 
+    </section>
+
+    <section>
+    <h2>Latest News</h2>
+    <ul class="home-news">
+      <li>
+        <span class="news-date">Nov 29 &ndash; Dec 4, 2026</span>
+        Attended the MRS Fall Meeting in Boston. Poster presented:
+        <em>Graph Neural Networks for Accurate Quasiparticle Energy Levels in Large Supercells of Transition Metal Dichalcogenides</em>.
+        <a href="https://doi.org/10.48550/arXiv.2611.29349" target="_blank">[Preprint]</a>
+      </li>
+      <li>
+        <span class="news-date">Aug 20 &ndash; 21, 2026</span>
+        Invited talk at the <a href="https://workshop.berkeleygw.org/home" target="_blank">Berkeley Excited State Conference 2026 (BESC 2026)</a>.
+        Title of the talk: <em>(Practical) Ab initio Excited State Forces</em>.
+      </li>
+      <li>
+        <span class="news-date">Aug 17 &ndash; 19, 2026</span>
+        Instructor at the <a href="https://workshop.berkeleygw.org/home" target="_blank">BerkeleyGW Workshop 2026</a>.
+        Presentation title: <em>Octopus interface to BerkeleyGW: real-space DFT as a starting point</em>.
+      </li>
+    </ul>
+    <p><a href="news.html">See all news &rarr;</a></p>
     </section>
 
     <section>
