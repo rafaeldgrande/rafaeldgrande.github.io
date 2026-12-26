@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Home | Rafael R. Del Grande</title>
+  <meta name="description" content="Rafael R. Del Grande, computational physicist: first-principles simulations of materials, high-performance computing and machine learning." />
+  <meta property="og:title" content="Home | Rafael R. Del Grande" />
+  <meta property="og:description" content="Rafael R. Del Grande, computational physicist: first-principles simulations of materials, high-performance computing and machine learning." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rafaeldgrande.github.io/" />
+  <meta property="og:image" content="https://rafaeldgrande.github.io/pictures/web/profile.jpg" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚛️</text></svg>">
   <style>
     :root {
@@ -387,14 +393,15 @@
       letter-spacing: 0.5px;
     }
   </style>
+  <link rel="stylesheet" href="site.css" />
   <script>if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');</script>
 </head>
 <body>
 
 <header>
-  <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">Dark Mode Off</button>
+  <button class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode">Dark mode</button>
   <div class="header-container">
-    <img src="pictures/profile.png" alt="Profile photo" class="profile-pic" />
+    <img src="pictures/web/profile.jpg" alt="Profile photo" class="profile-pic" />
     <div class="title-container">
       <div class="title-row">
         <button class="hamburger" id="hamburger" aria-label="Open menu">
@@ -423,35 +430,27 @@
   <a href="contact.html" class="nav-link">Contact</a>
 </div>
 
+<main>
   <section>
     <h2>Short Bio:</h2>
     <p>
      I am a computational physicist with a PhD in condensed matter, specialized in
      first-principles simulations of materials, high-performance computing, scientific software development, 
-     automation, and machine learning. I work with multiscale problems, developement of methods and strategies to accelerate 
-     computational materials simulations, and developement of machine learning models to predict material properties.
+     automation, and machine learning. I work with multiscale problems, development of methods and strategies to accelerate 
+     computational materials simulations, and development of machine learning models to predict material properties.
      I have experience in both academia and industry, working on problems in nanoscience, energy, and material science.
-
-      <br />
-     See my portfolio <a href="research.html" target="_blank">here</a>
-
-     <br /><br /> You can find my CV here:
-     <a href="docs/CV_Rafael_Del_Grande.pdf" target="_blank">CV (PDF)</a>
-     <br />
-     You can find my publications on <a href="publications.html" target="_blank">Publications</a> or at
-     <a href="https://scholar.google.com/citations?hl=en&user=wAtxrSAAAAAJ&view_op=list_works" target="_blank">Google Scholar</a>
-     <br />
-     You can find my github profile at
-     <a href="https://github.com/rafaeldgrande" target="_blank">Github</a>
-     <br />
-     My ORCID: <a href="https://orcid.org/0000-0003-1776-5731" target="_blank">ORCID</a>
-     <br />
-     You can find my LinkedIn profile at
-     <a href="https://www.linkedin.com/in/rafaeldelgrande/" target="_blank">LinkedIn</a>
-     <br />
-     You can find my ResearchGate profile at
-     <a href="https://www.researchgate.net/profile/Rafael-Rodrigues-Del-Grande" target="_blank">ResearchGate</a>
     </p>
+
+    <div class="link-row">
+      <a href="docs/CV_Rafael_Del_Grande.pdf" target="_blank">CV (PDF)</a>
+      <a href="publications.html">Publications</a>
+      <a href="research.html">Portfolio</a>
+      <a href="https://scholar.google.com/citations?hl=en&user=wAtxrSAAAAAJ&view_op=list_works" target="_blank">Google Scholar</a>
+      <a href="https://github.com/rafaeldgrande" target="_blank">GitHub</a>
+      <a href="https://orcid.org/0000-0003-1776-5731" target="_blank">ORCID</a>
+      <a href="https://www.linkedin.com/in/rafaeldelgrande/" target="_blank">LinkedIn</a>
+      <a href="https://www.researchgate.net/profile/Rafael-Rodrigues-Del-Grande" target="_blank">ResearchGate</a>
+    </div>
 
     </section>
 
@@ -470,7 +469,7 @@
   </li>
   <li>
     IBM Research Brazil – Internship at
-    <a href="https://research.ibm.com/labs/brazil" target="_blank">IBM Brazil Lab</a> (Dec 2013 - Mar 2015 and Oct 2015 – May 2016)
+    <a href="https://research.ibm.com/labs" target="_blank">IBM Research</a> (Dec 2013 - Mar 2015 and Oct 2015 – May 2016)
   </li>
   <li>
     Federal University of Rio de Janeiro, Brazil - Part time Physics Lecturer. (Aug 2018 - Nov 2020)
@@ -483,7 +482,7 @@
   <li>
     Ph.D. in Physics, Federal University of Rio de Janeiro – June 2021.
     <a href="https://github.com/marcosgm162/NAMOR/wiki" target="_blank">NAMOR group</a>
-    <a href="docs/PhD_thesis.pdf" target="_blank">Phd Thesis (PDF)</a> (Advisors: Marcos G. Menezes, Rodrigo B. Capaz)
+    <a href="docs/PhD_thesis.pdf" target="_blank">PhD Thesis (PDF)</a> (Advisors: Marcos G. Menezes, Rodrigo B. Capaz)
   </li>
   <li>
     M.Sc. in Physics, Federal University of Rio de Janeiro – February 2017.
@@ -522,18 +521,26 @@
     </p>
   </section>
 
+  
+</main>
+
   <footer>
     &copy; 2026 Rafael R. Del Grande
   </footer>
 
   <script>
     const toggle = document.getElementById('themeToggle');
-    toggle.textContent = document.documentElement.classList.contains('dark') ? 'Dark Mode On' : 'Dark Mode Off';
+    function labelToggle() {
+      const dark = document.documentElement.classList.contains('dark');
+      toggle.textContent = dark ? 'Light mode' : 'Dark mode';
+      toggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+    labelToggle();
     toggle.addEventListener('click', function() {
       document.documentElement.classList.toggle('dark');
       const isDark = document.documentElement.classList.contains('dark');
       localStorage.setItem('theme', isDark ? 'dark' : 'light');
-      this.textContent = isDark ? 'Dark Mode On' : 'Dark Mode Off';
+      labelToggle();
     });
 
     (function() {

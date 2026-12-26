@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Portfolio | Rafael R. Del Grande</title>
+  <meta name="description" content="Research and software projects of Rafael R. Del Grande: excited-state forces, machine learning, resonant Raman and excitons." />
+  <meta property="og:title" content="Portfolio | Rafael R. Del Grande" />
+  <meta property="og:description" content="Research and software projects of Rafael R. Del Grande: excited-state forces, machine learning, resonant Raman and excitons." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rafaeldgrande.github.io/research.html" />
+  <meta property="og:image" content="https://rafaeldgrande.github.io/pictures/web/profile.jpg" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚛️</text></svg>">
   <style>
     :root {
@@ -421,14 +427,15 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="site.css" />
   <script>if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');</script>
 </head>
 <body>
 
 <header>
-  <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">Dark Mode Off</button>
+  <button class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode">Dark mode</button>
   <div class="header-container">
-    <img src="pictures/profile.png" alt="Profile photo" class="profile-pic" />
+    <img src="pictures/web/profile.jpg" alt="Profile photo" class="profile-pic" />
     <div class="title-container">
       <div class="title-row">
         <button class="hamburger" id="hamburger" aria-label="Open menu">
@@ -457,16 +464,16 @@
   <a href="contact.html" class="nav-link">Contact</a>
 </div>
 
-
+<main>
     <section>
     <h2>Portfolio</h2>
     <ul>
 
         <li>
           <details>
-            <summary>Exploring self-trapped excitons in LiF with machine learning force fields and generative AI</summary>
+            <summary><img class="thumb" src="pictures/web/Exc_forces_MLFF_genai_thumb.jpg" alt="" /><span class="proj-text">Exploring self-trapped excitons in LiF with machine learning force fields and generative AI<span class="proj-line">A machine-learned force field and generative AI to find self-trapped excitons in LiF.</span></span></summary>
             <div class="details-body">
-              <img src="pictures/Exc_forces_MLFF_genai.png" alt="Excited state forces machine learning force field and generative AI to predict self-trapped excitons" style="max-width: 100%; margin: 1em 0; display: block;" />
+              <img loading="lazy" src="pictures/web/Exc_forces_MLFF_genai.jpg" alt="Excited state forces machine learning force field and generative AI to predict self-trapped excitons" style="max-width: 100%; margin: 1em 0; display: block;" />
               <p>
                 The computation of excited state forces depends on results of GWBSE + DFPT computations,
                 which makes several steps realistic relaxations of excited states simulations computationally
@@ -478,7 +485,7 @@
 
             </div>
           <p style="font-size:0.85em; color:var(--subtitle-color);">
-          BerkeleyGW · Exciton-phonon · MACE · Machine Learning Interatomic Potential · 
+          BerkeleyGW · Exciton-phonon · MACE · Machine Learning Interatomic Potential
           </p>
           </details>
           
@@ -487,9 +494,9 @@
 
         <li>
           <details>
-            <summary>Graph Neural Networks to predict GW energy corrections</summary>
+            <summary><img class="thumb" src="pictures/web/GNN_diagram_thumb.jpg" alt="" /><span class="proj-text">Graph Neural Networks to predict GW energy corrections<span class="proj-line">A graph neural network that predicts GW corrections from DFT at a fraction of the cost.</span></span></summary>
             <div class="details-body">
-              <img src="pictures/GNN_diagram.png" alt="Diagram of Graph Neural Network that predicts GW corrections" style="max-width: 100%; margin: 1em 0; display: block;" />
+              <img loading="lazy" src="pictures/web/GNN_diagram.jpg" alt="Diagram of Graph Neural Network that predicts GW corrections" style="max-width: 100%; margin: 1em 0; display: block;" />
               <p>
                 GW method is the workhorse to calculate the bandgap of materials, but its computational cost is higher
                 than typical DFT calculations, limiting its use for systems with small number of atoms per unit cell.
@@ -514,12 +521,12 @@
 
         <li>
           <details>
-            <summary>Excited-state forces from GW-BSE + electron-phonon coupling</summary>
+            <summary><img class="thumb" src="pictures/web/Scheme_STE_thumb.jpg" alt="" /><span class="proj-text">Excited-state forces from GW-BSE + electron-phonon coupling<span class="proj-line">A Python workflow combining BerkeleyGW and Quantum ESPRESSO results.</span></span></summary>
             <div class="details-body">
-              <img src="pictures/Scheme_STE.png" alt="Excited state forces scheme" style="max-width: 100%; margin: 1em 0; display: block;" />
+              <img loading="lazy" src="pictures/web/Scheme_STE.jpg" alt="Excited state forces scheme" style="max-width: 100%; margin: 1em 0; display: block;" />
               <p>
                 When a material absorbs light it goes from a ground potential energy surface to an excited potential energy surface.
-                After the this excitation it experiences an excited state forces that leads to several phenomena, like exciton self-trapping, coherent phonon generation, etc.
+                After this excitation it experiences an excited state forces that leads to several phenomena, like exciton self-trapping, coherent phonon generation, etc.
                 Using the Hellman-Feynman theorem the excited state forces related to exciton can be calculated by combining excitonic effects from GW-BSE calculations and electron-phonon coefficients from DFPT calculations.
               </p>
               <p>
@@ -537,9 +544,9 @@
 
         <li>
           <details>
-            <summary>Ab initio calculation of first and second order resonant Raman</summary>
+            <summary><img class="thumb" src="pictures/web/resonant_raman_panel_thumb.jpg" alt="" /><span class="proj-text">Ab initio calculation of first and second order resonant Raman<span class="proj-line">Raman cross sections from ab initio exciton-phonon matrix elements.</span></span></summary>
             <div class="details-body">
-              <img src="pictures/resonant_raman_panel.png" alt="Resonant Raman panel" style="max-width: 100%; margin: 1em 0; display: block;" />
+              <img loading="lazy" src="pictures/web/resonant_raman_panel.jpg" alt="Resonant Raman panel" style="max-width: 100%; margin: 1em 0; display: block;" />
               <p>
                 Raman scattering is the process by which light is inelastically scattered in a material creating and destroying phonons. When the excitation energy
                 matches the electronic transition energy of a material, the Raman scattering is called resonant Raman scattering. In this project we use ab initio exciton-phonon
@@ -559,11 +566,11 @@
 
         <li>
           <details>
-            <summary>How to choose efficiently the size of the Bethe-Salpeter Equation Hamiltonian for accurate exciton calculations on supercells</summary>
+            <summary><span class="proj-text">How to choose efficiently the size of the Bethe-Salpeter Equation Hamiltonian for accurate exciton calculations on supercells<span class="proj-line">Balancing accuracy and cost in exciton calculations on supercells.</span></span></summary>
             <div class="details-body">
               <p>
                 In this paper I explain how to choose efficiently the size of the Bethe-Salpeter Equation (BSE) Hamiltonian for accurate
-                exciton calculations on supercells. We analize extensively the convergence of exciton energies regarding
+                exciton calculations on supercells. We analyze extensively the convergence of exciton energies regarding
                 how many bands are used to build the BSE Hamiltonian considering the tradeoff between accuracy and computational cost.
                 It was published in Physical Review B and you can find the paper here: <a href="https://doi.org/10.1103/dg13-y4kj">[DOI]</a> <a href="papers/2025-prb_BSE.pdf" target="_blank">[PDF]</a>
                 Also we have a Jupyter Notebook and Data at <a href="https://zenodo.org/records/15778718" target="_blank">Zenodo</a>
@@ -579,18 +586,26 @@
     </ul>
     </section>
 
+  
+</main>
+
   <footer>
     &copy; 2026 Rafael R. Del Grande
   </footer>
 
   <script>
     const toggle = document.getElementById('themeToggle');
-    toggle.textContent = document.documentElement.classList.contains('dark') ? 'Dark Mode On' : 'Dark Mode Off';
+    function labelToggle() {
+      const dark = document.documentElement.classList.contains('dark');
+      toggle.textContent = dark ? 'Light mode' : 'Dark mode';
+      toggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+    labelToggle();
     toggle.addEventListener('click', function() {
       document.documentElement.classList.toggle('dark');
       const isDark = document.documentElement.classList.contains('dark');
       localStorage.setItem('theme', isDark ? 'dark' : 'light');
-      this.textContent = isDark ? 'Dark Mode On' : 'Dark Mode Off';
+      labelToggle();
     });
 
     (function() {

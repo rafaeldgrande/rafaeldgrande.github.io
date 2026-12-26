@@ -1,0 +1,62 @@
+/* Shared overrides, loaded after each page's own <style> */
+
+:root { --footer-color: #6b6b6b; }
+html.dark { --accent: #ff6b6b; --footer-color: #9a9fb8; }
+html.dark .social-links a:hover { color: #111318; }
+
+/* links inside text are underlined, not marked by colour alone */
+section p a, section li a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* same heading style on every page */
+section h2 {
+  font-size: 1.8em; font-weight: 700; margin: 0 0 1.5em; position: relative;
+  padding-bottom: 0.5em; border-bottom: 3px solid var(--section-border, var(--border-color));
+}
+section h2::before {
+  content: ''; position: absolute; bottom: -3px; left: 0; width: 60px; height: 3px; background: var(--accent);
+}
+
+/* home: profile links in one row */
+.link-row { display: flex; flex-wrap: wrap; gap: 0.45em; margin-top: 0.5em; }
+.link-row a {
+  text-decoration: none; font-weight: 600; font-size: 0.9em; padding: 0.3em 0.7em;
+  border: 1px solid var(--border-color); border-radius: 8px; background: var(--header-bg);
+}
+.link-row a:hover { border-color: var(--accent); }
+
+/* publications: sub-headings */
+.pub-group { font-size: 1.3em; margin: 2em 0 0.5em; color: var(--title-color); }
+.pub-group:first-of-type { margin-top: 1em; }
+
+/* portfolio cards */
+li details summary { gap: 1em; justify-content: flex-start; }
+li details summary::after { margin-left: auto; }
+.thumb {
+  width: 120px; height: 76px; object-fit: contain; flex-shrink: 0;
+  background: #fff; border-radius: 6px; border: 1px solid var(--card-border);
+}
+.proj-text { display: block; }
+.proj-line { display: block; font-weight: 400; font-size: 0.9em; color: var(--subtitle-color); margin-top: 0.2em; }
+
+/* phones: one compact header row, menu behind the hamburger */
+@media (max-width: 768px) {
+  header, header.scrolled { padding: 0.7em 1em; }
+  header .header-container, header.scrolled .header-container {
+    flex-direction: row; align-items: center; text-align: left; gap: 0.7em; padding-right: 6.2em;
+  }
+  header .profile-pic, header.scrolled .profile-pic {
+    width: 48px; height: 48px; opacity: 1; border-radius: 50%; box-shadow: none;
+  }
+  header .title, header.scrolled .title { font-size: 1.15em; }
+  header .subtitle, header.scrolled .subtitle { font-size: 0.85em; margin: 0; opacity: 1; max-height: 3em; }
+  header nav, header.scrolled nav { display: none; }
+  header .hamburger, header.scrolled .hamburger {
+    display: flex; position: absolute; right: 0.8em; top: 50%; transform: translateY(-50%); padding: 0.6em;
+  }
+  header .theme-toggle {
+    top: 50%; transform: translateY(-50%); right: 62px; width: 40px; height: 40px; padding: 0; font-size: 0;
+  }
+  header .theme-toggle::before { content: '\263E'; font-size: 20px; }
+  html.dark header .theme-toggle::before { content: '\2600'; }
+  .thumb { width: 72px; height: 56px; }
+}

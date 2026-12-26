@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>News | Rafael R. Del Grande</title>
+  <meta name="description" content="Talks, posters, papers and awards of Rafael R. Del Grande." />
+  <meta property="og:title" content="News | Rafael R. Del Grande" />
+  <meta property="og:description" content="Talks, posters, papers and awards of Rafael R. Del Grande." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rafaeldgrande.github.io/news.html" />
+  <meta property="og:image" content="https://rafaeldgrande.github.io/pictures/web/profile.jpg" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚛️</text></svg>">
   <style>
     :root {
@@ -452,14 +458,15 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="site.css" />
   <script>if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');</script>
 </head>
 <body>
 
 <header>
-  <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">Dark Mode Off</button>
+  <button class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode">Dark mode</button>
   <div class="header-container">
-    <img src="pictures/profile.png" alt="Profile photo" class="profile-pic" />
+    <img src="pictures/web/profile.jpg" alt="Profile photo" class="profile-pic" />
     <div class="title-container">
       <div class="title-row">
         <button class="hamburger" id="hamburger" aria-label="Open menu">
@@ -488,7 +495,7 @@
   <a href="contact.html" class="nav-link">Contact</a>
 </div>
 
-
+<main>
     <section>
     <h2>News</h2>
 
@@ -641,18 +648,26 @@
     </ul>
     </section>
 
+  
+</main>
+
   <footer>
     &copy; 2026 Rafael R. Del Grande
   </footer>
 
   <script>
     const toggle = document.getElementById('themeToggle');
-    toggle.textContent = document.documentElement.classList.contains('dark') ? 'Dark Mode On' : 'Dark Mode Off';
+    function labelToggle() {
+      const dark = document.documentElement.classList.contains('dark');
+      toggle.textContent = dark ? 'Light mode' : 'Dark mode';
+      toggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+    labelToggle();
     toggle.addEventListener('click', function() {
       document.documentElement.classList.toggle('dark');
       const isDark = document.documentElement.classList.contains('dark');
       localStorage.setItem('theme', isDark ? 'dark' : 'light');
-      this.textContent = isDark ? 'Dark Mode On' : 'Dark Mode Off';
+      labelToggle();
     });
 
     (function() {
