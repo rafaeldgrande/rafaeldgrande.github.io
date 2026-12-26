@@ -457,24 +457,8 @@
 
     <section>
     <h2>Latest News</h2>
-    <ul class="home-news">
-      <li>
-        <span class="news-date">Nov 29 &ndash; Dec 4, 2026</span>
-        Attended the MRS Fall Meeting in Boston. Poster presented:
-        <em>Graph Neural Networks for Accurate Quasiparticle Energy Levels in Large Supercells of Transition Metal Dichalcogenides</em>.
-        <a href="https://doi.org/10.48550/arXiv.2611.29349" target="_blank">[Preprint]</a>
-      </li>
-      <li>
-        <span class="news-date">Aug 20 &ndash; 21, 2026</span>
-        Invited talk at the <a href="https://workshop.berkeleygw.org/home" target="_blank">Berkeley Excited State Conference 2026 (BESC 2026)</a>.
-        Title of the talk: <em>(Practical) Ab initio Excited State Forces</em>.
-      </li>
-      <li>
-        <span class="news-date">Aug 17 &ndash; 19, 2026</span>
-        Instructor at the <a href="https://workshop.berkeleygw.org/home" target="_blank">BerkeleyGW Workshop 2026</a>.
-        Presentation title: <em>Octopus interface to BerkeleyGW: real-space DFT as a starting point</em>.
-      </li>
-    </ul>
+    <!-- Filled from news.html by the script below: add news there only. -->
+    <ul class="home-news" id="homeNews"></ul>
     <p><a href="news.html">See all news &rarr;</a></p>
     </section>
 
@@ -583,6 +567,28 @@
         link.classList.add("active");
       }
     });
+
+    // Latest News: show the 3 newest dated items of news.html (listed newest first there).
+    fetch('news.html', { cache: 'no-cache' })
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(html => {
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const items = [];
+        doc.querySelectorAll('section h3').forEach(h3 => {
+          const list = h3.nextElementSibling;
+          if (!list || list.tagName !== 'UL') return;
+          list.querySelectorAll(':scope > li').forEach(li => {
+            const date = li.querySelector('.news-date');
+            if (!date || items.length >= 3) return;
+            li.querySelectorAll('img, .news-pic-row').forEach(el => el.remove());
+            const d = date.textContent.trim();   // "Aug 20 - 21, 2026" or "Apr 2026"
+            date.textContent = d + (/\d/.test(d) ? ', ' : ' ') + h3.textContent.trim();
+            items.push(li);
+          });
+        });
+        document.getElementById('homeNews').append(...items);
+      })
+      .catch(err => console.warn('Could not load news:', err));
   </script>
 </body>
 </html>
