@@ -378,6 +378,37 @@
       }
     }
 
+    .pitch {
+      margin: 0.3em 0 0;
+      font-size: 0.95em;
+      line-height: 1.5;
+      max-width: 40em;
+      overflow: hidden;
+      max-height: 12em;
+      transition: opacity 0.3s ease, max-height 0.3s ease, margin-top 0.3s ease;
+    }
+
+    header.scrolled .pitch {
+      opacity: 0;
+      max-height: 0;
+      margin-top: 0;
+    }
+
+    .pitch-phone {
+      display: none;
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      header .pitch {
+        display: none;
+      }
+
+      .pitch-phone {
+        display: block;
+      }
+    }
+
     .home-news {
       list-style-type: none;
       padding-left: 0;
@@ -410,6 +441,7 @@
         <h1 class="title">Rafael R. Del Grande</h1>
       </div>
       <p class="subtitle">Computational Physicist</p>
+      <p class="pitch">I develop many-body GW-BSE methods and machine-learning models to understand how excitons couple to the lattice in 2D materials, defects and nanostructures.</p>
       <nav>
         <a href="index.html" class="nav-link">Home</a>
         <a href="news.html" class="nav-link">News</a>
@@ -432,13 +464,10 @@
 
 <main>
   <section>
+    <p class="pitch-phone">I develop many-body GW-BSE methods and machine-learning models to understand how excitons couple to the lattice in 2D materials, defects and nanostructures.</p>
     <h2>Short Bio:</h2>
     <p>
-     I am a computational physicist with a PhD in condensed matter, specialized in
-     first-principles simulations of materials, high-performance computing, scientific software development, 
-     automation, and machine learning. I work with multiscale problems, development of methods and strategies to accelerate 
-     computational materials simulations, and development of machine learning models to predict material properties.
-     I have experience in both academia and industry, working on problems in nanoscience, energy, and material science.
+     I'm a computational physicist and postdoctoral scholar in David Strubbe's group at UC Merced, where I've worked since July 2021, after a PhD in physics at the Federal University of Rio de Janeiro. My work makes GW-BSE calculations cheaper and faster, so excitons can be studied where they matter most: defects, moiré superlattices and large supercells. I wrote an open-source excited-state forces code (GW-BSE + DFPT). I also train machine-learning models on these calculations, from graph neural networks that predict GW energy levels to MACE force fields for self-trapped excitons. Before my postdoc, I spent about two years as a research intern at IBM Research Brazil.
     </p>
 
     <div class="link-row">
