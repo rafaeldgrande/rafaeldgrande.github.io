@@ -437,6 +437,20 @@
       border-radius: 8px;
       box-shadow: 0 2px 8px var(--shadow);
     }
+    .news-pic-row {
+      display: flex;
+      gap: 0.8em;
+      align-items: flex-start;
+    }
+    .news-pic-row .news-pic {
+      min-width: 0;
+      width: auto;
+    }
+    @media (max-width: 600px) {
+      .news-pic-row {
+        flex-direction: column;
+      }
+    }
   </style>
   <script>if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');</script>
 </head>
@@ -543,6 +557,10 @@
       <li>
         <span class="news-date">Mar</span>
         Talk and poster at the APS March Meeting in Minneapolis, MN: <em>Ab initio excited state forces in the study of self-trapped excitons and coherent phonon generation</em> and <em>Ab initio excited state forces towards light-induced changes in methylammonium lead iodide perovskites</em>.
+        <div class="news-pic-row">
+          <img src="pictures/news/2024_mar_aps_talk.jpg" alt="Giving my talk at the APS March Meeting 2024 in Minneapolis" class="news-pic" style="flex: 1206 1 0" loading="lazy" />
+          <img src="pictures/news/2024_mar_aps_poster.jpg" alt="Next to my poster at the APS March Meeting 2024 in Minneapolis" class="news-pic" style="flex: 1206 1 0" loading="lazy" />
+        </div>
       </li>
       <li>
         Attended the TACC Machine Learning Summer Institute in Austin, TX.
